@@ -53,16 +53,16 @@ include_once(__DIR__."/template/head.inc.php");
         </p>
         <p class="ml-4 mb-2 variable">
             skills<span class="rest">:</span> <span class="rest">[</span>
+            <span class="string">"C++"</span><span class="rest">,</span>
+            <span class="string">"C#"</span><span class="rest">,</span>
+            <span class="string">"PHP"</span><span class="rest">,</span>
+            <span class="string">"RUST"</span><span class="rest">,</span>
+            <span class="string">"SQL"</span><span class="rest">,</span>
+            <span class="string">"NoSQL"</span><span class="rest">,</span>
             <span class="string">"HTML"</span><span class="rest">,</span>
             <span class="string">"CSS"</span><span class="rest">,</span>
             <span class="string">"JAVASCRIPT"</span><span class="rest">,</span>
-            <span class="string">"NODE"</span><span class="rest">,</span>
-            <span class="string">"PHP"</span><span class="rest">,</span>
-            <span class="string">"SQL"</span><span class="rest">,</span>
-            <span class="string">"NoSQL"</span><span class="rest">,</span>
-            <span class="string">"C#"</span><span class="rest">,</span>
-            <span class="string">"RUST"</span><span class="rest">,</span>
-            <span class="string">"C++"</span>
+            <span class="string">"NODE"</span>
             <span class="rest">]</span><span class="rest">,</span>
         </p>
         <p class="ml-4 mb-2 variable">
