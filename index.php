@@ -87,11 +87,11 @@ include_once(__DIR__."/template/head.inc.php");
 
         <p>I’m also a big fan of <strong>terminals</strong>, they just look cool and are awesome :)</p><br>
 
-        <p>I’m currently a second-year software development student, and I really enjoy it. I’ve also worked at 
+        <p>I’m currently a third-year software development student, and I really enjoy it. I’ve also worked at 
             <a class="font-bold hover:text-redcustom transition-colors underline" target="_blank" href="https://creativework.nl">CreativeWork </a>,
             now <a class="font-bold hover:text-pink-500 transition-colors underline" target="_blank" href="https://codewow.nl">CodeWOW!</a>,
             where I contributed to frontend development and worked with <strong class="hover:text-blue-400 transition-colors">WordPress</strong>.
-            Now in my second half year of school, I have an internship at CodeWOW! I do a lot of work in large Meteor.js projects and a little bit of laravel.
+            This is my last year of school because I will fast-track the program. Around february I will do another internship. If you are interested in me for a possible internship or work, you can always contact me through my <a href="mailto:contact@michielnijenhuis.com" class="a-link" >email</a> at any time.
         </p><br>
 
         <p>My personal projects are more diverse. I enjoy web development, but I also like building applications outside
