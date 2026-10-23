@@ -94,8 +94,10 @@ include_once(__DIR__."/template/head.inc.php");
             This is my last year of school because I will fast-track the program. Around february I will do another internship. If you are interested in me for a possible internship or work, you can always contact me through my <a href="mailto:contact@michielnijenhuis.com" class="a-link" >email</a> at any time.
         </p><br>
 
+        <p>I'm currently working on a game with 3 other passionate programmers. We make the game with the Godot game engine and the C# language.</p><br>
+
         <p>My personal projects are more diverse. I enjoy web development, but I also like building applications outside
-        the browser, for example with <strong>C#</strong>, <strong>Rust</strong> or building an encrypted chat system in <strong>C++</strong>. I’m always trying to learn new things, keep it challenging and fun.</p>
+        the browser, for example with <strong>C#</strong>, <strong>Rust</strong> or building an <a class="a-link" href="/projects.php">encrypted chat system</a> and <a class="a-link" href="/projects.php">CHIP-8 emulator</a> in <strong>C++</strong>. I’m always trying to learn new things, keep it challenging and fun.</p>
     </div>
     <div class="h-auto mt-5 flex gap-5">
         <a href="https://github.com/punthenk" target="_blank" class="h-8 hover:cursor-pointer"><img
