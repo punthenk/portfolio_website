@@ -91,10 +91,13 @@ include_once(__DIR__."/template/head.inc.php");
             <a class="font-bold hover:text-redcustom transition-colors underline" target="_blank" href="https://creativework.nl">CreativeWork </a>,
             now <a class="font-bold hover:text-pink-500 transition-colors underline" target="_blank" href="https://codewow.nl">CodeWOW!</a>,
             where I contributed to frontend development and worked with <strong class="hover:text-blue-400 transition-colors">WordPress</strong>.
-            This is my last year of school because I will fast-track the program. Around february I will do another internship. If you are interested in me for a possible internship or work, you can always contact me through my <a href="mailto:contact@michielnijenhuis.com" class="a-link" >email</a> at any time.
+            This is my last year of school because I will fast-track the program. Around february I will do another internship at <a class="font-bold hover:text-yellow-300 transition-colors underline" target="_blank" href="https://omnidots.com">Omnidots</a>.
         </p><br>
 
-        <p>I'm currently working on a game with 3 other passionate programmers. We make the game with the Godot game engine and the C# language.</p><br>
+        <p>
+            I'm currently working on a game with 3 other passionate programmers. We make the game with the Godot game engine and the C# language.
+            You can currently download our first public version <a class="a-link" target="_blank" href="https://cybergamedownload.michielnijenhuis.com">here</a>.
+        </p><br>
 
         <p>My personal projects are more diverse. I enjoy web development, but I also like building applications outside
         the browser, for example with <strong>C#</strong>, <strong>Rust</strong> or building an <a class="a-link" href="/projects.php">encrypted chat system</a> and <a class="a-link" href="/projects.php">CHIP-8 emulator</a> in <strong>C++</strong>. I’m always trying to learn new things, keep it challenging and fun.</p>
