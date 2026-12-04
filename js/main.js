@@ -141,3 +141,46 @@ function toggleDescription(id) {
         btn.innerText = "See more";
     }
 }
+
+/* For the image viewer */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeButton = document.querySelector('.lightbox-close');
+
+document.querySelectorAll('.lightbox-image').forEach(image => {
+    image.addEventListener('click', () => {
+        lightboxImg.src = image.src;
+        lightboxImg.alt = image.alt;
+
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+});
+
+// Zoom in/out
+lightboxImg.addEventListener('click', () => {
+    lightboxImg.classList.toggle('zoomed');
+});
+
+// Close button
+closeButton.addEventListener('click', closeLightbox);
+
+// Close when clicking outside the image
+lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+// Close with Escape
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeLightbox();
+    }
+});
+
+function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightboxImg.classList.remove('zoomed');
+    document.body.style.overflow = '';
+}
