@@ -236,6 +236,10 @@
 
 .lightbox-image:hover {
     cursor: pointer;
+    --tw-scale-x: 107%;
+    --tw-scale-y: 107%;
+    --tw-scale-z: 107%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
 }
 
 .lightbox-close {
