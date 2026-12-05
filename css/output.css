@@ -58,6 +58,7 @@
     --color-sqlcustom: #e0712b;
     --color-rustcustom: #dea584;
     --color-cppcustom: #f34b7d;
+    --color-godotcustom: #478cbf;
     --font-inter: "Inter", sans-serif;
     --font-jetbrains: "JetBrains Mono", Courier New;
   }
@@ -543,6 +544,9 @@
   }
   .bg-csscustom {
     background-color: var(--color-csscustom);
+  }
+  .bg-godotcustom {
+    background-color: var(--color-godotcustom);
   }
   .bg-htmlcustom {
     background-color: var(--color-htmlcustom);
