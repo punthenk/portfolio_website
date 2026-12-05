@@ -147,40 +147,80 @@ const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const closeButton = document.querySelector('.lightbox-close');
 
+let currentImages = [];
+let currentIndex = 0;
+
+// Open lightbox
 document.querySelectorAll('.lightbox-image').forEach(image => {
     image.addEventListener('click', () => {
-        lightboxImg.src = image.src;
-        lightboxImg.alt = image.alt;
+        const project = image.closest('[data-images]');
+
+        currentImages = JSON.parse(project.dataset.images);
+        currentIndex = 0;
+
+        showImage();
 
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
     });
 });
 
-// Zoom in/out
+// Show current image
+function showImage() {
+    lightboxImg.src = currentImages[currentIndex];
+    lightboxImg.classList.remove('zoomed');
+
+    const hasMultipleImages = currentImages.length > 1;
+
+    document.querySelector('.lightbox-prev').hidden = !hasMultipleImages;
+    document.querySelector('.lightbox-next').hidden = !hasMultipleImages;
+}
+
+// Next image
+function nextImage() {
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    showImage();
+}
+
+// Previous image
+function previousImage() {
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    showImage();
+}
+
+// Zoom
 lightboxImg.addEventListener('click', () => {
     lightboxImg.classList.toggle('zoomed');
 });
 
-// Close button
+// Close
+function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightboxImg.classList.remove('zoomed');
+    document.body.style.overflow = '';
+}
+
 closeButton.addEventListener('click', closeLightbox);
 
-// Close when clicking outside the image
 lightbox.addEventListener('click', event => {
     if (event.target === lightbox) {
         closeLightbox();
     }
 });
 
-// Close with Escape
+// Keyboard controls
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-        closeLightbox();
+    if (!lightbox.classList.contains('active')) return;
+
+    switch (event.key) {
+        case 'Escape':
+            closeLightbox();
+            break;
+        case 'ArrowRight':
+            nextImage();
+            break;
+        case 'ArrowLeft':
+            previousImage();
+            break;
     }
 });
-
-function closeLightbox() {
-    lightbox.classList.remove('active');
-    lightboxImg.classList.remove('zoomed');
-    document.body.style.overflow = '';
-}

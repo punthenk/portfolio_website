@@ -2,7 +2,7 @@
 @include_once(__DIR__."/src/Database/Database.php");
 @include_once(__DIR__."/template/head.inc.php");
 
-Database::query( "
+Database::query("
     SELECT 
         p.id AS project_id,
         p.title,
@@ -31,6 +31,7 @@ foreach ($results as $row) {
         $project->description = $row->description;
         $project->github_link = $row->github_link;
         $project->image = $row->image;
+        $project->images = [];
         $project->tags = [];
 
         $projects[$id] = $project;
@@ -41,6 +42,19 @@ foreach ($results as $row) {
         $tag->name = $row->tag_name;
         $tag->color = $row->tag_color;
         $projects[$id]->tags[] = $tag;
+    }
+}
+
+Database::query("
+    SELECT project_id, image
+    FROM project_images
+    ORDER BY id ASC
+");
+$images = Database::getAll();
+
+foreach ($images as $row) {
+    if (isset($projects[$row->project_id])) {
+        $projects[$row->project_id]->images[] = $row->image;
     }
 }
 
@@ -56,7 +70,10 @@ foreach ($results as $row) {
 
         <?php foreach ($projects as $project): ?>
         <!-- BEGIN -->
-        <div class="max-w-[500px] w-full h-full flex flex-col border border-border-custom rounded-lg hover:shadow-xl/25 hover:shadow-pink-50 transition-all z-0 hover:-translate-y-1 group">
+        <div
+            class="max-w-[500px] w-full h-full flex flex-col border border-border-custom rounded-lg hover:shadow-xl/25 hover:shadow-pink-50 transition-all z-0 hover:-translate-y-1 group"
+            data-images="<?= htmlspecialchars(json_encode(array_merge([$project->image], $project->images)), ENT_QUOTES, 'UTF-8') ?>"
+        >
             <div class="bg-[#383838] w-full h-[300px] rounded-t-lg p-5 flex flex-row justify-center items-center">
                 <img src="<?= $project->image ?>" class="lightbox-image rounded-lg group-hover:scale-105 transition-all duration-300" alt="example image of the project">
             </div>
@@ -88,7 +105,9 @@ foreach ($results as $row) {
 
         <div class="lightbox" id="lightbox">
             <button class="lightbox-close" aria-label="Close">&times;</button>
+            <button onclick="previousImage()" class="lightbox-prev"><span></span></button>
             <img src="" alt="" id="lightbox-img">
+            <button onclick="nextImage()" class="lightbox-next"><span></span></button>
         </div>
     </div>
 
